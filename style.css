@@ -1,0 +1,135 @@
+@font-face {
+  font-family:'Great Vibes';
+  src:url('assets/great-vibes-latin-400-normal.woff2');
+  font-display:swap;
+}
+@font-face {
+  font-family:'Cormorant Garamond';
+  font-weight:500;
+  src:url('assets/cormorant-garamond-latin-500-normal.woff2');
+  font-display:swap;
+}
+
+:root {
+  --noite: #030b18;
+  --ouro: #ffd18a;
+  --marfim: #fff5e6;
+  --titulo: 'Cormorant Garamond', Georgia, serif;
+  --assinatura: 'Great Vibes', 'Segoe Script', cursive;
+}
+* { box-sizing: border-box }
+html { scroll-behavior:smooth; scroll-snap-type:y proximity }
+body { margin:0; background:var(--noite); color:var(--marfim); font-family:Georgia,serif }
+section {
+  min-height:100vh;
+  min-height:100dvh;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  scroll-snap-align:start;
+}
+
+html.scroll-locked,
+body.scroll-locked {
+  overflow: hidden;
+}
+
+h1,h2,p { margin:0 }
+h1,h2 { font:500 clamp(32px,min(11vw,5.6dvh),64px)/1 var(--titulo) }
+span,article h2 { font:normal clamp(52px,8dvh,82px)/1.15 var(--assinatura) }
+.brilho { color:var(--ouro); margin:1.7dvh auto; font-size:22px }
+.brilho::before,.brilho::after {
+  content:''; display:inline-block; width:36px; height:1px;
+  background:currentColor; vertical-align:middle; margin:0 15px;
+}
+#presente { --fundo:url('assets/presente.png'); justify-content:space-between;
+  padding:8dvh 0 6dvh; min-height:max(600px,100dvh) }
+#final { --fundo:url('assets/noite.png'); padding:24dvh 0 35dvh; font-size:32px }
+#presente::before,#final::before,#presente::after,#final::after {
+  content:''; position:absolute; inset:0; z-index:-2;
+  background:var(--fundo) center / cover;
+  filter:blur(24px) brightness(.48); transform:scale(1.1);
+}
+#presente::after,#final::after {
+  z-index:-1; filter:none; transform:none; width:max(52dvh,312px);
+  margin:auto; background-size:100% 100%;
+  mask-image:linear-gradient(90deg,transparent,black 13% 87%,transparent);
+}
+small { text-transform:uppercase; letter-spacing:.32em; font:13px Arial,sans-serif; color:var(--ouro) }
+#abrir {
+  display:grid; place-items:center; width:min(78%,280px); height:58px;
+  color:#251401; font-size:22px; text-decoration:none; border-radius:50px;
+  background:linear-gradient(155deg,#e5ab5e,#ffe6b4 45%,#c78637);
+  border:1px solid #ffedca; box-shadow:0 6px 25px #0008;
+  transition:transform .3s;
+}
+#abrir:hover { transform:translateY(-4px) }
+#carta { justify-content:center; padding:56px 0 12px; background:linear-gradient(#030b18a8,#030b18ee),url('assets/noite.png') center top / cover }
+article {
+  text-align:left; width:min(92%,540px); color:#29190f;
+  background:url('assets/carta.png') center / 100% 100%;
+  padding:clamp(36px,6vh,66px) min(8vw,56px) 0;
+  font-size:clamp(17px,2.2dvh,21px); line-height:1.37;
+  box-shadow:0 12px 50px #0009;
+}
+article h2 { margin-bottom:1em }
+article p { margin-bottom:.86em }
+footer { padding-bottom:12%; margin-top:1.2em }
+footer span { font-size:2.55em }
+.seta { display:grid; place-items:center; width:52px; height:52px }
+.seta::after { content:''; width:19px; height:19px; border:solid var(--ouro); border-width:0 2px 2px 0; transform:rotate(45deg) }
+#final h2 { font-size:clamp(48px,8dvh,88px) }
+#final span { color:var(--ouro); font-size:1.22em }
+#final p { font:italic clamp(20px,3dvh,30px)/1.35 Georgia,serif; margin-bottom:18px }
+#som { position:fixed; top:10px; right:10px; z-index:5; border-radius:50%; width:42px; height:42px;
+  background:#030b18dd; color:var(--ouro); border:1px solid #ffd18a70; cursor:pointer; font-size:18px }
+.neve { position:fixed; inset:0; overflow:hidden; pointer-events:none }
+.neve i { position:absolute; aspect-ratio:1; border-radius:50%; background:#fff9; animation:cair linear infinite }
+.estrela { position:absolute; top:12%; left:55%; width:120px; height:2px; background:linear-gradient(90deg,#ffe3a5,transparent);
+  box-shadow:-6px 0 12px #ffd18a; transform:rotate(-24deg); animation:risco 6s infinite }
+@keyframes cair { from { transform:translate(-20px,-6px) } to { transform:translate(24px,101vh) } }
+@keyframes risco {
+  0%,35%,100% { opacity:0 }
+  12% { opacity:1 }
+  0% { translate:70px -30px }
+  35%,100% { translate:-140px 64px }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .estrela { animation:none }
+}
+
+/* Suaviza as laterais da arte vertical em monitores largos. */
+@media (min-aspect-ratio: 3/4) {
+  #presente::before,#final::before {
+    background-image:linear-gradient(#030b1880,#030b18ee),url('assets/noite.png');
+    background-position:center top;
+    filter:none;
+  }
+}
+article h2 { font-size:clamp(42px,13vw,68px); margin-bottom:1.25em }
+
+.block {
+  width: auto;
+  background-color: #470707;
+  border-radius: 8px;
+  border: solid 1px #ffe6b4;
+
+  display: flex;
+  align-items: center;
+}
+.block a {
+  font-size: 10px;
+  text-decoration: none;
+  color: #fff5e6b5;
+  padding: 15px;
+}
+
+.block:hover {
+  background-color: #a51313;
+  
+}
